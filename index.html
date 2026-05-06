@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StarBet Casino - Premium Online Casino with Blackjack, Roulette, Baccarat, Craps, Slots & Poker">
+    <title>StarBet Casino ⭐ Premium Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== SIDEBAR MENU ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="logo-text"><span class="rainbow-text">Gay</span><span class="logo-highlight">Bet</span></span>
+            <button class="close-sidebar" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="sidebar-menu">
+            <h3 data-i18n="games">Games</h3>
+            <ul class="sidebar-links">
+                <li><a href="#" onclick="openGameFromSidebar('blackjack')" data-i18n="blackjack">BLACKJACK</a></li>
+                <li><a href="#" onclick="openGameFromSidebar('roulette')" data-i18n="roulette">ROULETTE</a></li>
+                <li><a href="#" onclick="openGameFromSidebar('baccarat')" data-i18n="baccarat">BACCARAT</a></li>
+                <li><a href="#" onclick="openGameFromSidebar('craps')" data-i18n="craps">CRAPS</a></li>
+                <li><a href="#" onclick="openGameFromSidebar('slots')" data-i18n="slots">SLOT MACHINE</a></li>
+                <li><a href="#" onclick="openGameFromSidebar('poker')" data-i18n="poker">POKER</a></li>
+            </ul>
+            <h3 data-i18n="language" style="margin-top:20px;">Language</h3>
+            <div class="lang-switch">
+                <button onclick="Lang.setLang('en')" id="btnLangEn">EN</button>
+                <button onclick="Lang.setLang('vi')" id="btnLangVi">VI</button>
+            </div>
+            
+            <h3 data-i18n="settings" style="margin-top:20px;">Settings</h3>
+            <div class="settings-group">
+                <label data-i18n="sound_volume" style="color:#8899aa;font-size:13px;display:block;margin-bottom:6px;">Sound Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5" onchange="if(window.AudioFX) window.AudioFX.setVolume(this.value)" style="width:100%; margin-bottom:12px;">
+                
+                <label data-i18n="theme" style="color:#8899aa;font-size:13px;display:block;margin-bottom:6px;">Theme</label>
+                <select id="themeSelect" onchange="changeTheme(this.value)" style="width:100%; background:#0f1923; color:#fff; border:1px solid rgba(255,255,255,0.1); padding:8px; border-radius:8px;">
+                    <option value="dark" data-i18n="theme_dark">Dark Mode</option>
+                    <option value="light" data-i18n="theme_light">Light Mode</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODALS ========== -->
+    <div class="modal-overlay" id="authModal" style="display:none;">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeAuthModal()">✕</button>
+            <h2 id="modalTitle" data-i18n="login">Log In</h2>
+            <div class="form-group">
+                <label data-i18n="username">Username</label>
+                <input type="text" id="authUsername" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label data-i18n="password">Password</label>
+                <input type="password" id="authPassword">
+            </div>
+            <div id="authError" style="color:#ce4839;font-size:13px;margin-bottom:10px;display:none;"></div>
+            <button class="btn-primary-game" id="authSubmitBtn" onclick="submitAuth()" style="width:100%;" data-i18n="submit_login">Login</button>
+        </div>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-left">
+            <button class="menu-btn" id="menuBtn" onclick="toggleSidebar()">☰</button>
+            <a href="#" class="logo" onclick="showHome()">
+                <span class="logo-icon" onclick="window.AudioFX.playBGM()">🏳️‍🌈</span>
+                <span class="logo-text"><span class="rainbow-text">Gay</span><span class="logo-highlight">Bet</span></span>
+            </a>
+        </div>
+        <div class="nav-right">
+            <div class="balance-display" id="balanceDisplay">
+                <span class="balance-icon">💰</span>
+                <span class="balance-amount" id="navBalance">$10,000.00</span>
+            </div>
+            <button class="btn-login" id="btnLogin" onclick="openAuthModal('login')" data-i18n="login">Log In</button>
+            <button class="btn-signup" id="btnSignup" onclick="openAuthModal('signup')" data-i18n="signup">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- ========== MAIN LANDING PAGE ========== -->
+    <main class="landing-page" id="landingPage">
+        <!-- Hero Section -->
+        <section class="hero-section" id="heroSection">
+            <!-- GayBet logo + explore button — top left -->
+            <div class="hero-logo-big">
+                <div class="hero-logo-text">
+                    <span class="rainbow-text">Gay</span><span class="logo-highlight">Bet</span>
+                </div>
+                <button class="btn-hero" onclick="showHome()" data-i18n="explore">
+                    Explore Games 🎰
+                </button>
+            </div>
+            
+            <!-- Mini Thumbnail Slider (Bottom Right) -->
+            <div class="hero-mini-slider">
+                <div class="slider-track">
+                    <img class="thumb-box" src="1.png" alt="thumb 1">
+                    <img class="thumb-box" src="2.png" alt="thumb 2">
+                    <img class="thumb-box" src="3.png" alt="thumb 3">
+                    <!-- Duplicate -->
+                    <img class="thumb-box" src="1.png" alt="thumb 1">
+                    <img class="thumb-box" src="2.png" alt="thumb 2">
+                    <img class="thumb-box" src="3.png" alt="thumb 3">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Promotional sections removed for school project -->
+
+        <!-- Our Games (Originals Section) -->
+        <section class="games-section" id="gamesSection">
+            <div class="section-header">
+                <h2 class="section-title"><span class="star-icon">⭐</span> <span data-i18n="our_games">Our Games</span></h2>
+            </div>
+            <div class="games-grid" id="gamesGrid">
+                <div class="game-card" onclick="openGame('blackjack')" id="card-blackjack">
+                    <div class="game-thumb thumb-tone-blackjack">
+                        <div class="game-icon-large">🃏</div>
+                        <div class="game-card-glow blackjack-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="blackjack">BLACK<br>JACK</span>
+                </div>
+                <div class="game-card" onclick="openGame('roulette')" id="card-roulette">
+                    <div class="game-thumb thumb-tone-roulette">
+                        <div class="game-icon-large">🎡</div>
+                        <div class="game-card-glow roulette-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="roulette">ROU<br>LETTE</span>
+                </div>
+                <div class="game-card" onclick="openGame('baccarat')" id="card-baccarat">
+                    <div class="game-thumb thumb-tone-baccarat">
+                        <div class="game-icon-large">🎴</div>
+                        <div class="game-card-glow baccarat-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="baccarat">BACC<br>ARAT</span>
+                </div>
+                <div class="game-card" onclick="openGame('craps')" id="card-craps">
+                    <div class="game-thumb thumb-tone-craps">
+                        <div class="game-icon-large">🎲</div>
+                        <div class="game-card-glow craps-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="craps">CRAPS</span>
+                </div>
+                <div class="game-card" onclick="openGame('slots')" id="card-slots">
+                    <div class="game-thumb thumb-tone-slots">
+                        <div class="game-icon-large">🎰</div>
+                        <div class="game-card-glow slots-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="slots">SLOT<br>MACHINE</span>
+                </div>
+                <div class="game-card" onclick="openGame('poker')" id="card-poker">
+                    <div class="game-thumb thumb-tone-poker">
+                        <div class="game-icon-large">♠️</div>
+                        <div class="game-card-glow poker-glow"></div>
+                    </div>
+                    <span class="game-name" data-i18n="poker">POKER</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-text"><span class="rainbow-text">Gay</span><span class="logo-highlight">Bet</span></span>
+                    <p class="footer-desc">A Web Programming Academic Project.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Casino</h4>
+                        <a href="#" onclick="openGame('blackjack')">Blackjack</a>
+                        <a href="#" onclick="openGame('roulette')">Roulette</a>
+                        <a href="#" onclick="openGame('baccarat')">Baccarat</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Games</h4>
+                        <a href="#" onclick="openGame('craps')">Craps</a>
+                        <a href="#" onclick="openGame('slots')">Slots</a>
+                        <a href="#" onclick="openGame('poker')">Poker</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+
+    <!-- ========== GAME CONTAINER (shown when a game is opened) ========== -->
+    <div class="game-container" id="gameContainer" style="display:none;">
+        <div class="game-topbar">
+            <button class="btn-back" onclick="showHome()" id="btnBack" data-i18n="back_lobby">← Back to Lobby</button>
+            <div class="game-title-bar">
+                <span class="game-title-name" id="gameTitle">Game</span>
+            </div>
+            <div class="game-topbar-right" style="display:flex; align-items:center; gap:16px;">
+                <div class="game-balance">
+                    <span class="balance-icon">💰</span>
+                    <span id="gameBalance">$10,000.00</span>
+                </div>
+                <button onclick="showHome()" style="background:rgba(255,255,255,0.1); border:none; color:white; width:40px; height:40px; border-radius:50%; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s;" onmouseover="this.style.background='rgba(255,60,60,0.8)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">✕</button>
+            </div>
+        </div>
+        <div class="game-area" id="gameArea">
+            <!-- Game content loaded here dynamically -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/blackjack.js"></script>
+    <script src="js/roulette.js"></script>
+    <script src="js/baccarat.js"></script>
+    <script src="js/craps.js"></script>
+    <script src="js/slots.js"></script>
+    <script src="js/poker.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "gaybet-casino-btl",
+  "version": "1.0.0",
+  "description": "Bài tập lớn Giữa kỳ - Ứng dụng Web Casino giả lập với các trò chơi Roulette, Blackjack, Baccarat, Craps.",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server ."
+  },
+  "keywords": [
+    "casino",
+    "javascript",
+    "html5",
+    "canvas",
+    "btl",
+    "game"
+  ],
+  "author": "Nhóm BTL",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
